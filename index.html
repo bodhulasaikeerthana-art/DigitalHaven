@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DigitalHaven — Cyber Helpline Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --white:#FFFFFF;
+    --offwhite:#F3F8F5;
+    --paper:#EAF3EE;
+    --black:#0B0F0E;
+    --charcoal:#15201B;
+    --ink:#1C2A24;
+    --green:#0F7A5A;
+    --green-dark:#0B5C43;
+    --green-darker:#083F2E;
+    --green-bright:#22B573;
+    --green-pale:#E1F3EA;
+    --line:#DCE8E1;
+    --line-dark:#233229;
+    --muted:#5B6B62;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--offwhite);color:var(--black);font-family:'Inter',system-ui,sans-serif;}
+  .app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--white);position:relative;box-shadow:0 0 40px rgba(11,15,14,0.06);}
+  .fade{animation:fadeUp .32s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes glow{0%,100%{box-shadow:0 0 16px 3px rgba(34,181,115,.28);}50%{box-shadow:0 0 24px 6px rgba(34,181,115,.45);}}
+  h1,h2,h3{font-family:'Poppins',sans-serif;margin:0;color:var(--black);}
+  p{margin:0;}
+  button{font-family:'Inter',sans-serif;cursor:pointer;}
+  textarea,input[type=text]{font-family:'Inter',sans-serif;width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--offwhite);color:var(--black);padding:12px 14px;font-size:14px;}
+  textarea:focus,input:focus{outline:2px solid var(--green-bright);outline-offset:1px;}
+  button:focus-visible{outline:2px solid var(--green-bright);outline-offset:2px;}
+  a{color:inherit;}
+  ::selection{background:rgba(34,181,115,.28);}
+
+  .topbar{position:sticky;top:0;z-index:40;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:14px 20px 10px;border-bottom:1px solid var(--line);}
+  .topbar-left{display:flex;align-items:center;gap:10px;}
+  .brandmark{display:flex;align-items:center;gap:8px;}
+  .brandmark img{width:26px;height:26px;object-fit:contain;border-radius:6px;}
+  .brandname{font-family:'Poppins',sans-serif;font-weight:700;font-size:15px;color:var(--black);}
+  .demo-badge{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--white);background:var(--black);padding:2px 7px;border-radius:6px;}
+  .icon-btn{background:none;border:1.5px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 9px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;}
+  .icon-btn:hover{border-color:var(--green);color:var(--green-dark);}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:14px;border:none;padding:14px 20px;font-size:15px;width:100%;transition:transform .12s ease,opacity .12s ease;}
+  .btn:active{transform:scale(.98);}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .btn-lg{padding:17px 22px;font-size:16px;}
+  .btn-sm{padding:9px 14px;font-size:13px;width:auto;}
+  .btn-primary{background:var(--green);color:var(--white);}
+  .btn-primary:hover{background:var(--green-dark);}
+  .btn-dark{background:var(--black);color:var(--white);}
+  .btn-dark:hover{background:var(--charcoal);}
+  .btn-outline{background:var(--white);color:var(--black);border:1.5px solid var(--black);}
+  .btn-outline:hover{background:var(--paper);}
+  .btn-ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green-dark);}
+  .btn-safe{background:var(--green-bright);color:var(--black);}
+
+  .card{background:var(--white);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;}
+  .card-tinted{background:var(--green-pale);border-color:var(--green-bright);}
+  .section-label{font-family:'Poppins',sans-serif;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark);font-weight:700;margin-bottom:8px;}
+  .disclaimer{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .disclaimer p{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+  .chip{border:1.5px solid var(--line);background:var(--white);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;}
+  .chip.active{border-color:var(--green);background:var(--green-pale);color:var(--green-dark);}
+
+  .lantern{display:inline-block;border-radius:50%;background:radial-gradient(circle at 35% 30%, #6FE3A8, var(--green-bright) 55%, var(--green-dark) 100%);}
+  .lantern.breathe{animation:glow 3.6s ease-in-out infinite;}
+
+  .quick-exit-dock{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg, rgba(255,255,255,0), var(--white) 45%);}
+  .quick-exit-dock .inner{max-width:480px;width:100%;}
+  .quick-exit-btn{width:100%;background:var(--black);color:var(--white);border:none;border-radius:16px;padding:15px 18px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:800;font-size:15px;box-shadow:0 10px 26px rgba(11,15,14,0.18);}
+  .quick-exit-btn:hover{background:var(--charcoal);}
+
+  .toast{position:fixed;left:50%;transform:translateX(-50%);background:var(--black);color:var(--white);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25);}
+
+  .modal-overlay{position:fixed;inset:0;background:rgba(11,15,14,.55);z-index:80;display:flex;align-items:flex-end;justify-content:center;}
+  .modal-sheet{width:100%;max-width:480px;background:var(--white);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));border:1px solid var(--line);}
+
+  .home-item{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;color:var(--black);}
+  .home-item:hover{border-color:var(--green);}
+  .home-item.danger{background:var(--black);border-color:var(--black);color:var(--white);}
+  .home-item .ic{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--green-pale);color:var(--green-dark);}
+  .home-item.danger .ic{background:rgba(255,255,255,.12);color:var(--green-bright);}
+  .home-item .lbl{font-weight:700;font-size:14.5px;}
+  .home-item .desc{font-size:12px;color:var(--muted);margin-top:2px;}
+  .home-item.danger .desc{color:rgba(255,255,255,.65);}
+
+  .row{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);}
+  .row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .row .rl{font-size:11px;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;}
+  .row .rv{font-size:13.5px;color:var(--black);line-height:1.5;}
+
+  .badge-official{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--green-dark);font-weight:800;white-space:nowrap;}
+
+  .timeline-dot{width:10px;height:10px;border-radius:50%;background:var(--green-bright);margin-top:5px;flex-shrink:0;}
+  .timeline-line{width:2px;flex:1;background:var(--line);min-height:30px;}
+
+  .risk-pill{color:var(--white);font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px;letter-spacing:.04em;}
+
+  .step-dot{width:26px;height:26px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;}
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+
+<script>
+/* ---------- data & palette ---------- */
+const LOGO_SRC = "data:image/jpeg;base64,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PPPPPPPPPVyhv9vPPPPPPPPPPPPPPPPPPDNmw3JP/PPPPPPPPPPPPPPPPI1Fv6Xz/wD/AM888888888888888LcX9W0eeU888888888888888g1829c9U86+88888888888888I88y04xX8uo8888888888888g/Z0QPHv8AODAXvPPPPPPOuufM9c8Mfu/Pe/MeeO//APjXzwIsFB9D/f0mzyyFpCIIOp+tTzzpel+Nh9dIwxZu/wCrC65ctO38888767+404+9z9+0wx1238888888oeSOnCUCD+iXH4m7bP08888888888888888888888888888//8QALxEAAgIBAgQFAgYDAQAAAAAAAQIAAxESMQQQIVEFMkBBcRMgFCIwUmFyUFORof/aAAgBAgEBPwD/AAosrJwHXPbMdlwy5642G8N99LalY2IPMpGGH8yuxLUV0OVYZHpbCpGCvWWqQx/N9JSere88Pr0WcTUzFmyDrzuDHotLI2ASH/6hnA0WUJYjeXWSnwfSCWJicRYykKiA5PXM4G7PG2qTqLLkn49MDgxjrI+JcoFik954fwpS221gR7D0zIwELWjOCBL2uCNmxI/iXGL5SmPieHcY3FI+sYZD19LYT0+BCB7xkoY4IE/B8N/qE8NVUt4wDoA49I1emsE7mW+YfAiplCZcnuN5USUUneKpFfiGJwHE/XpGfMvQ+ioTU2TsJc+psewlu6/1Ers05B2MuVRiAYGJTWC14I6NDr4Hi89dDGAhgCDkH0AGTGIqr0jc78rvMPgQby1C2CO3JRgtON4YX1EDzDqJ4bxB60PuNvQUqFGsxmLEnlbuv9RBLDXgd8ciNjy42hqbhdX3zKLRbWrj33/WRdTAS5x0Rdhzep3K47CfQs7QU2Ntgz8PZ2lqldIPKxBYjKfecM78Nea3B0k/rVPWg65zC9JPVTNVH7DHNRB0qQYl6hQCDDxFZ6dRKnqrJOpp+JT+ZbYHcdo4J2jJedmMt4W9+u5+ZSLBWA46j9DBPtCCPbnpbGcHkATsJpbseRBG4mDzAJ5YPPBPtNLdoAT9pJFORKbGY6X6gyvGp/gysdHbGcT6j53iZFgzCSGbB95Yx0pKxk57Rm+omcdRKtn/AK8guah1ErTGo5G0VctiZ+pqGNtpWfMveVr+br7SpiXY9xCH/d/7KWA1Z7Qr+YMuxMt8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";
+
+const T = {
+  en: {
+    brand:"DigitalHaven", tagline:"Cyber Helpline Guide",
+    landingTag:"A private place to pause, understand, and find help.",
+    landingBody:"You don't need an account. You don't need to tell us who you are. Start with what you're comfortable sharing.",
+    startPrivately:"Start privately", getHelpNow:"Get help now",
+    privacyLine:"No account. No profile. No unnecessary personal information.",
+    homeTitle:"You don't have to figure this out alone.",
+    homeBody:"Get help understanding suspicious online threats, organize information privately, and find official support.",
+    btnDanger:"I'm in danger now", btnThreatened:"I'm being threatened",
+    btnUnsure:"I'm not sure what this is", btnCheck:"I want to check a message",
+    btnResources:"Find help & resources", promiseTitle:"Privacy promise",
+    promise1:"No account required", promise2:"No personal profile",
+    promise3:"No unnecessary personal information", promise4:"You control what you provide",
+    promise5:"Temporary session — cleared when you leave",
+  },
+  hi: {
+    brand:"डिजिटलहेवन", tagline:"साइबर हेल्पलाइन गाइड",
+    landingTag:"रुकने, समझने और मदद पाने के लिए एक निजी जगह।",
+    landingBody:"आपको खाता बनाने की ज़रूरत नहीं है। आपको यह बताने की ज़रूरत नहीं कि आप कौन हैं।",
+    startPrivately:"निजी तौर पर शुरू करें", getHelpNow:"अभी मदद पाएं",
+    privacyLine:"कोई खाता नहीं। कोई प्रोफ़ाइल नहीं। कोई अनावश्यक निजी जानकारी नहीं।",
+    homeTitle:"आपको यह अकेले समझने की ज़रूरत नहीं है।",
+    homeBody:"संदिग्ध ऑनलाइन खतरों को समझने में मदद पाएं, जानकारी को निजी तौर पर व्यवस्थित करें।",
+    btnDanger:"मैं अभी खतरे में हूं", btnThreatened:"मुझे धमकाया जा रहा है",
+    btnUnsure:"मुझे यकीन नहीं है", btnCheck:"संदेश जांचें",
+    btnResources:"मदद और संसाधन खोजें", promiseTitle:"गोपनीयता वादा",
+    promise1:"कोई खाता आवश्यक नहीं", promise2:"कोई व्यक्तिगत प्रोफ़ाइल नहीं",
+    promise3:"कोई अनावश्यक निजी जानकारी नहीं", promise4:"आप नियंत्रित करते हैं",
+    promise5:"अस्थायी सत्र — जाने पर मिटा दिया जाता है",
+  },
+};
+
+const SENSITIVE = new Set(["emergency","analyzer","analysis","confirm","evidence","imageHandling","vault","timeline","report"]);
+
+const DEMO_MESSAGE = "Send me ₹10,000 tonight or I'll send your private photos to everyone you know.";
+
+const RESOURCES = [
+  {id:"r112",name:"112 — Emergency Response Support System",org:"Ministry of Home Affairs / ERSS",desc:"India's unified emergency number for emergencies.",url:"https://www.mha.gov.in/en/commoncontent/emergency-response-support-system-erss",phone:"112",tags:["emergency","general"]},
+  {id:"rcyber",name:"National Cyber Crime Reporting Portal",org:"Government of India",desc:"Official Government of India portal for reporting cybercrime.",url:"https://cybercrime.gov.in/",tags:["cybercrime","financial","images","general"]},
+  {id:"r1930",name:"Cyber Crime Helpline — 1930",org:"Ministry of Home Affairs",desc:"Particularly associated with reporting financial cyber fraud. Not every cybercrime is handled exclusively through this line.",phone:"1930",tags:["cybercrime","financial"]},
+  {id:"r181",name:"Women Helpline — 181",org:"Government of India",desc:"Government women helpline providing assistance and connections to relevant support services.",phone:"181",tags:["women"]},
+  {id:"rncw",name:"National Commission for Women",org:"NCW",desc:"24×7 helpline for women's safety and rights concerns.",url:"https://ncw.gov.in/",phone:"7827170170",phoneLabel:"NCW 24×7 Helpline",tags:["women","legal"]},
+  {id:"r1098",name:"Child Helpline — 1098",org:"Government of India",desc:"Government child helpline.",phone:"1098",tags:["children"]},
+  {id:"rstopncii",name:"StopNCII.org",org:"StopNCII",desc:"Helps participating platforms detect and act on matching intimate images/videos without requiring the original content to be uploaded. DigitalHaven does not operate StopNCII.",url:"https://stopncii.org/",tags:["images"]},
+  {id:"rtakedown",name:"Take It Down",org:"NCMEC",desc:"Can help with participating platforms for images/videos taken when the person was under 18. Never send sexual images of minors to DigitalHaven.",url:"https://takeitdown.ncmec.org/",tags:["images","children"]},
+  {id:"rshakti",name:"Mission Shakti",org:"Ministry of Women & Child Development",desc:"Government of India initiative providing access to services and support related to women and children.",url:"https://missionshakti.wcd.gov.in/",tags:["women","children"]},
+  {id:"rnalsa",name:"National Legal Services Authority",org:"NALSA",desc:"Official legal services resource.",url:"https://nalsa.gov.in/",phone:"15100",tags:["legal"]},
+  {id:"rmanas",name:"Tele-MANAS",org:"Government of India",desc:"Government mental-health support service. DigitalHaven is not a treatment service.",phone:"14416",tags:["mental"]},
+];
+const FILTERS = [
+  {id:"all",label:"All"},{id:"emergency",label:"Emergency"},{id:"cybercrime",label:"Cybercrime"},
+  {id:"women",label:"Women"},{id:"children",label:"Children"},{id:"legal",label:"Legal"},
+  {id:"images",label:"Private images/videos"},{id:"financial",label:"Financial fraud"},
+  {id:"mental",label:"Mental health"},{id:"general",label:"General safety"},
+];
+const EVIDENCE_TYPES = ["Message text","Screenshot / photo or video","Username / account information","Profile URL","Date / time","Transaction information","Other relevant information"];
+
+/* ---------- icons (inline svg, currentColor) ---------- */
+const ICONS = {
+  shieldAlert:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3Z"/><path d="M12 8v5M12 16h.01"/>',
+  shieldCheck:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  alertTriangle:'<path d="M10.3 3.9 2.4 18a1.8 1.8 0 0 0 1.5 2.7h16.2a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  fileText:'<path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-9 0 1 14a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2l1-14"/>',
+  arrowLeft:'<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  extLink:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>',
+  fingerprint:'<path d="M12 11c0 3-1 6-3 8M15 5a10 10 0 0 1 4 8c0 1.5-.2 3-.6 4M12 3c-2 0-4 .8-5.5 2.2M6 6.3C4.7 7.8 4 9.9 4 12c0 2 .5 4 1.5 5.5M9 20c1-1.5 1.5-3 1.7-5M9.5 9a3.5 3.5 0 0 1 6.9 1c0 3-1.5 5-3 6.5"/>',
+  upload:'<path d="M12 3v13M7 8l5-5 5 5"/><path d="M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+  heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/>',
+  scale:'<path d="M12 3v18M6 8l-3 6a3 3 0 0 0 6 0ZM18 8l-3 6a3 3 0 0 0 6 0ZM3 20h18M6 8h12"/>',
+  brain:'<path d="M9.5 3a3.5 3.5 0 0 0-3.4 4.3A4 4 0 0 0 5 15a3.5 3.5 0 0 0 4 5.5A3.5 3.5 0 0 0 12 21a3.5 3.5 0 0 0 3-1.5 3.5 3.5 0 0 0 4-5.5 4 4 0 0 0-1.1-7.7A3.5 3.5 0 0 0 14.5 3 3 3 0 0 0 12 4.2 3 3 0 0 0 9.5 3Z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  baby:'<path d="M9 12h.01M15 12h.01M10 16c.7.7 1.3 1 2 1s1.3-.3 2-1"/><circle cx="12" cy="12" r="9"/><path d="M9 5c0-1.5 1.5-3 3-3M15 8.5c1.5-.5 2.5-1.5 2.5-2.5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  door:'<path d="M3 21h18M6 21V4a1 1 0 0 1 1-1h7l5 3v15M12 12v.01"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  chevronRight:'<path d="m9 18 6-6-6-6"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L7.9 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2Z"/>',
+  download:'<path d="M12 3v13M7 12l5 5 5-5"/><path d="M3 20h18"/>',
+  sparkles:'<path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5Z"/><path d="M19 15l.7 2.1L22 18l-2.3.9L19 21l-.7-2.1L16 18l2.3-.9Z"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/>',
+  eyeOff:'<path d="M9.9 4.2A9.7 9.7 0 0 1 12 4c5 0 9 4 10 8-.4 1.5-1.2 3-2.2 4.2M6.6 6.6C4.4 8 2.8 10 2 12c1 4 5 8 10 8 1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 1 0 4.2 4.2M2 2l20 20"/>',
+};
+function icon(name,size=18){ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]||''}</svg>`; }
+
+/* ---------- state ---------- */
+const state = {
+  screen:"landing", navStack:[], lang:"en",
+  messageText:"", analyzing:false, analysis:null, confirmChoice:null,
+  evidenceItems:[], timelineEvents:[], reportGenerated:false, resourceFilter:"all",
+  toast:null, showEndConfirm:false, evidenceSelected:[],
+  imgStep:0, imgFileName:"", imgHash:"",
+};
+let toastTimer=null;
+
+/* ---------- helpers ---------- */
+function nowStamp(){ const d=new Date(); return d.toLocaleString("en-IN",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}); }
+function shortId(){ return Math.random().toString(36).slice(2,8); }
+async function sha256Hex(input){
+  try{
+    const data = typeof input==="string" ? new TextEncoder().encode(input) : input;
+    const digest = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,"0")).join("");
+  }catch(e){
+    let h=0; const s=String(input);
+    for(let i=0;i<s.length;i++){ h=(h<<5)-h+s.charCodeAt(i); h|=0; }
+    return "sim"+Math.abs(h).toString(16).padStart(58,"0");
+  }
+}
+function classifyMessage(text){
+  const t=text.toLowerCase(); const has=re=>re.test(t);
+  const money = has(/(₹|rs\.?\s?\d|rupees|inr|bitcoin|upi|bank transfer|\$\d|pay\s|payment|send.*money)/i) && has(/(send|pay|transfer|demand|deposit|wire)/i);
+  const exposure = has(/(photo|video|nude|naked|private pic|leak|expose|everyone you know|your contacts|publish|share.*with)/i);
+  const coercion = has(/(or i('| wi)?ll|unless you|if you don't|you must|tonight|within \d+\s?(hour|hr|minute|min)|deadline|comply)/i);
+  const stalking = has(/(i know where you|i saw you|i'?m watching|following you|your address|your location|outside your)/i);
+  const accountCompromise = has(/(reset your password|verify your account|suspicious login|otp|account.*compromis|click this link|unauthorized access)/i);
+  const harassment = has(/(idiot|stupid|ugly|worthless|hate you|kill yourself|shut up)/i) && !exposure;
+  const indicators=[];
+  if(money) indicators.push("Financial demand");
+  if(exposure) indicators.push("Threat of exposure");
+  if(coercion) indicators.push("Coercive language");
+  if(stalking) indicators.push("Stalking / location awareness");
+  if(accountCompromise) indicators.push("Account compromise signals");
+  if(harassment) indicators.push("Harassing language");
+  let category="No obvious threat", risk="LOW";
+  let explanation="The message doesn't strongly match common patterns of threat, coercion, or exposure. Trust your own judgment about how it made you feel.";
+  if(money && exposure){ category="Blackmail / extortion"; risk="HIGH"; explanation="The message contains language commonly associated with coercion or extortion — a financial demand paired with a threat to expose private content."; }
+  else if(exposure && coercion){ category="Threat of exposure"; risk="HIGH"; explanation="The message threatens to share private content and uses pressure or a deadline to force a response."; }
+  else if(stalking){ category="Stalking / coercion"; risk="HIGH"; explanation="The message suggests awareness of your physical location or movements, a pattern seen in stalking behavior."; }
+  else if(money){ category="Financial fraud"; risk="MEDIUM"; explanation="The message asks for a financial transaction in a way that matches common fraud patterns."; }
+  else if(accountCompromise){ category="Account compromise"; risk="MEDIUM"; explanation="The message resembles patterns used to take over accounts, such as fake verification requests."; }
+  else if(harassment){ category="Harassment"; risk="MEDIUM"; explanation="The message contains hostile or demeaning language directed at you."; }
+  if(indicators.length===0) indicators.push("No strong risk indicators detected");
+  return {category,risk,indicators,explanation};
+}
+function riskColor(risk){ return risk==="HIGH" ? "var(--black)" : risk==="MEDIUM" ? "var(--green-dark)" : "var(--green-bright)"; }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function flashToast(msg){ state.toast=msg; render(); clearTimeout(toastTimer); toastTimer=setTimeout(()=>{state.toast=null; renderToastOnly();},2600); }
+function renderToastOnly(){ const el=document.getElementById("toast-holder"); if(el) el.innerHTML = state.toast? toastHtml() : ""; }
+
+function goTo(s){ state.navStack.push(state.screen); state.screen=s; window.scrollTo(0,0); render(); }
+function goBack(){ if(state.navStack.length===0) return; state.screen=state.navStack.pop(); window.scrollTo(0,0); render(); }
+function goHome(){ state.navStack=[]; state.screen="home"; render(); }
+
+function addTimelineEvent(label){ state.timelineEvents.push({id:shortId(),time:nowStamp(),label}); }
+
+function resetAllState(){
+  state.messageText=""; state.analysis=null; state.confirmChoice=null;
+  state.evidenceItems=[]; state.timelineEvents=[]; state.reportGenerated=false;
+  state.resourceFilter="all"; state.navStack=[]; state.analyzing=false;
+  state.evidenceSelected=[]; state.imgStep=0; state.imgFileName=""; state.imgHash="";
+}
+function quickExit(){ resetAllState(); state.screen="quickExitNeutral"; render(); }
+function endSessionConfirmed(){ resetAllState(); state.screen="landing"; state.showEndConfirm=false; render(); }
+function toggleLang(){ state.lang = state.lang==="en" ? "hi" : "en"; render(); }
+
+/* ---------- render pieces ---------- */
+function t(){ return T[state.lang]; }
+
+function toastHtml(){
+  return state.toast ? `<div class="toast" style="bottom:${SENSITIVE.has(state.screen)?96:20}px;left:50%;transform:translateX(-50%);position:fixed;">${esc(state.toast)}</div>` : "";
+}
+
+function topBarHtml(){
+  if(state.screen==="landing"||state.screen==="quickExitNeutral") return "";
+  const canBack = state.navStack.length>0;
+  return `
+  <div class="topbar">
+    <div class="topbar-left">
+      ${canBack
+        ? `<button class="icon-btn" style="border:none;padding:6px;" aria-label="Back" onclick="goBack()">${icon("arrowLeft",20)}</button>`
+        : `<button style="background:none;border:none;padding:0;cursor:pointer;" aria-label="Home" onclick="goHome()"><span class="lantern" style="width:18px;height:18px;display:inline-block;"></span></button>`
+      }
+      <div class="brandmark"><img src="${LOGO_SRC}" alt="DigitalHaven logo" /><span class="brandname">${esc(t().brand)}</span></div>
+      <span class="demo-badge">DEMO</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="icon-btn" onclick="toggleLang()">${state.lang==="en"?"हिं":"EN"}</button>
+      <button class="icon-btn" onclick="state.showEndConfirm=true; render();">${icon("logout",13)} End</button>
+    </div>
+  </div>`;
+}
+
+function quickExitDockHtml(){
+  if(!SENSITIVE.has(state.screen)) return "";
+  return `<div class="quick-exit-dock"><div class="inner">
+    <button class="quick-exit-btn" onclick="quickExit()" aria-label="Quick exit — immediately leave to a neutral page">${icon("door",19)} Quick exit</button>
+  </div></div>`;
+}
+
+function endModalHtml(){
+  if(!state.showEndConfirm) return "";
+  return `<div class="modal-overlay">
+    <div class="modal-sheet">
+      <h2 style="font-size:18px;margin-bottom:8px;">End session</h2>
+      <p style="font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:18px;">End this session and clear temporary information from this device.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-dark" onclick="endSessionConfirmed()">${icon("trash",17)} End &amp; clear</button>
+        <button class="btn btn-ghost" onclick="state.showEndConfirm=false; render();">Cancel</button>
+      </div>
+      <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:16px;">Temporary-session prototype: production implementation would require additional privacy/security testing.</p>
+    </div>
+  </div>`;
+}
+
+function disclaimer(text){ return `<div class="disclaimer">${icon("info",16)}<p>${text}</p></div>`; }
+
+/* ---- screens ---- */
+function screenLanding(){
+  return `
+  <div class="fade" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 24px 32px;">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
+      <button class="icon-btn" onclick="toggleLang()">${state.lang==="en"?"हिंदी":"English"}</button>
+    </div>
+    <div style="display:flex;justify-content:center;margin-bottom:16px;">
+      <img src="${LOGO_SRC}" alt="DigitalHaven logo" style="width:120px;height:auto;object-fit:contain;" />
+    </div>
+    <h1 style="text-align:center;font-size:28px;font-weight:800;letter-spacing:.02em;margin-bottom:2px;">${esc(t().brand).toUpperCase()}</h1>
+    <p style="text-align:center;font-size:12.5px;letter-spacing:.14em;color:var(--green-dark);font-weight:700;text-transform:uppercase;margin-bottom:16px;">${esc(t().tagline)}</p>
+    <p style="font-family:'Poppins',sans-serif;text-align:center;font-size:16px;color:var(--green-dark);font-weight:600;margin:0 0 14px;">${esc(t().landingTag)}</p>
+    <p style="text-align:center;color:var(--muted);font-size:14.5px;line-height:1.6;max-width:360px;margin:0 auto 28px;">${esc(t().landingBody)}</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto;width:100%;">
+      <button class="btn btn-lg btn-primary" onclick="goHome()">${icon("shieldCheck",18)} ${esc(t().startPrivately)}</button>
+      <button class="btn btn-lg btn-dark" onclick="goTo('emergency')">${icon("phone",18)} ${esc(t().getHelpNow)}</button>
+    </div>
+    <p style="text-align:center;margin-top:22px;font-size:12.5px;color:var(--muted);">${esc(t().privacyLine)}</p>
+    <div style="margin-top:36px;">${disclaimer("DigitalHaven is a student hackathon prototype. It is not a replacement for police, emergency services, legal professionals, mental-health professionals, or official reporting systems. AI results are informational and may be wrong. DigitalHaven does not automatically contact authorities. Never upload sexual images involving minors.")}</div>
+  </div>`;
+}
+
+function screenHome(){
+  const items=[
+    {key:"emergency",label:t().btnDanger,ic:"shieldAlert",danger:true,desc:"Immediate emergency numbers"},
+    {key:"analyzer",label:t().btnThreatened,ic:"alertTriangle",desc:"Understand a threat and preserve it"},
+    {key:"analyzer",label:t().btnUnsure,ic:"eyeOff",desc:"Get a calm, private read on a situation"},
+    {key:"analyzer",label:t().btnCheck,ic:"search",desc:"Paste a message for automated analysis"},
+    {key:"resources",label:t().btnResources,ic:"globe",desc:"Official government & NGO support"},
+  ];
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+      <img src="${LOGO_SRC}" style="width:34px;height:34px;object-fit:contain;border-radius:8px;" alt="" />
+      <h1 style="font-size:21px;font-weight:800;">${esc(t().brand)}</h1>
+    </div>
+    <p style="font-family:'Poppins',sans-serif;color:var(--green-dark);font-size:15px;font-weight:600;margin:6px 0 8px;">${esc(t().homeTitle)}</p>
+    <p style="color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:20px;">${esc(t().homeBody)}</p>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:22px;">
+      ${items.map(it=>`
+        <button class="home-item ${it.danger?'danger':''}" onclick="goTo('${it.key}')">
+          <span class="ic">${icon(it.ic,19)}</span>
+          <span style="flex:1;">
+            <div class="lbl">${esc(it.label)}</div>
+            <div class="desc">${esc(it.desc)}</div>
+          </span>
+          ${icon("chevronRight",17)}
+        </button>`).join("")}
+    </div>
+    <div class="card">
+      <div class="section-label">${esc(t().promiseTitle)}</div>
+      ${[t().promise1,t().promise2,t().promise3,t().promise4,t().promise5].map(p=>`
+        <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:8px;">
+          <span style="color:var(--green-bright);margin-top:2px;flex-shrink:0;">${icon("check",15)}</span>
+          <span style="font-size:13px;color:var(--muted);line-height:1.5;">${esc(p)}</span>
+        </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function screenEmergency(){
+  const numbers=[
+    {ic:"phone",label:"Call 112",sub:"India's unified emergency number.",num:"112"},
+    {ic:"shieldAlert",label:"Cyber Crime — 1930",sub:"National Cyber Crime Helpline — particularly associated with cyber financial fraud reporting.",num:"1930"},
+    {ic:"users",label:"Women Helpline — 181",sub:"Government women helpline.",num:"181"},
+    {ic:"baby",label:"Child Helpline — 1098",sub:"Government child helpline.",num:"1098"},
+  ];
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--black);">${icon("shieldAlert",24)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Immediate help</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:20px;">DigitalHaven cannot provide emergency response itself. If you are in immediate danger, contact the appropriate emergency service.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:22px;">
+      ${numbers.map(n=>`
+        <div class="card" style="border-color:var(--black);">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <span style="width:38px;height:38px;border-radius:10px;background:var(--black);color:var(--green-bright);display:flex;align-items:center;justify-content:center;">${icon(n.ic,18)}</span>
+            <div style="font-weight:800;font-size:15px;">${n.label}</div>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.5;">${n.sub}</p>
+          <a href="tel:${n.num}" style="text-decoration:none;"><button class="btn btn-dark">${icon("phone",17)} Call ${n.num}</button></a>
+        </div>`).join("")}
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:16px;">Calling always requires your own action. Nothing here dials automatically.</p>
+    <button class="btn btn-safe" onclick="goHome()">${icon("check",18)} I am safe for now</button>
+  </div>`;
+}
+
+function screenAnalyzer(){
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("search",22)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Check a suspicious message</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:16px;">Paste a message you're concerned about. Do not include information you don't want to share.</p>
+    <textarea id="msg-input" rows="7" placeholder="Paste message here..." oninput="state.messageText=this.value; syncAnalyzeBtn();">${esc(state.messageText)}</textarea>
+    <div style="display:flex;gap:10px;margin-top:12px;margin-bottom:22px;flex-wrap:wrap;">
+      <button class="btn btn-ghost btn-sm" onclick="useDemoMessage()">${icon("sparkles",15)} Use demo message</button>
+      ${state.messageText?`<button class="btn btn-ghost btn-sm" onclick="clearMessage()">${icon("x",15)} Clear</button>`:""}
+    </div>
+    <button id="analyze-btn" class="btn btn-lg btn-primary" onclick="runAnalysis()" ${!state.messageText.trim()||state.analyzing?"disabled":""}>
+      ${state.analyzing? icon("refresh",18)+" Analyzing…" : icon("search",18)+" Analyze"}
+    </button>
+    <div style="margin-top:22px;">${disclaimer("Analysis happens using patterns matched in your browser session for this prototype. Nothing is analyzed until you press Analyze.")}</div>
+  </div>`;
+}
+function useDemoMessage(){ state.messageText=DEMO_MESSAGE; render(); }
+function clearMessage(){ state.messageText=""; render(); }
+function syncAnalyzeBtn(){ const b=document.getElementById("analyze-btn"); if(b) b.disabled = !state.messageText.trim() || state.analyzing;
+  const clearBtnArea = document.querySelectorAll('.btn-ghost'); }
+function runAnalysis(){
+  if(!state.messageText.trim()) return;
+  state.analyzing=true; render();
+  setTimeout(()=>{
+    state.analysis = classifyMessage(state.messageText);
+    state.analyzing=false;
+    addTimelineEvent("Message analyzed");
+    goTo("analysis");
+  },900);
+}
+
+function screenAnalysis(){
+  const a=state.analysis; if(!a) return "";
+  const c=riskColor(a.risk);
+  const titleMap={"Blackmail / extortion":"Possible online extortion","Threat of exposure":"Possible threat of exposure","Financial fraud":"Possible financial fraud","Stalking / coercion":"Possible stalking or coercion","Account compromise":"Possible account compromise","Harassment":"Possible harassment","No obvious threat":"No obvious threat detected","Other":"Uncertain classification"};
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div class="card" style="border-color:${c};background:var(--green-pale);margin-bottom:18px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="color:${c};">${icon("alertTriangle",20)}</span>
+        <h2 style="font-size:18px;font-weight:800;">${esc(titleMap[a.category]||a.category)}</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+        <span style="font-size:11.5px;color:var(--muted);font-weight:700;">RISK</span>
+        <span class="risk-pill" style="background:${c};">${a.risk}</span>
+      </div>
+      <div style="margin-bottom:14px;">
+        ${a.indicators.map(ind=>`<div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;"><span style="color:${c};margin-top:2px;flex-shrink:0;">${icon("check",14)}</span><span style="font-size:13.5px;">${esc(ind)}</span></div>`).join("")}
+      </div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.6;">${esc(a.explanation)}</p>
+    </div>
+    ${disclaimer("This is an automated assessment, not a legal determination. AI can make mistakes. This result does not mean you are definitely a victim, and it never automatically identifies anyone as a criminal or contacts authorities.")}
+    <div style="margin-top:20px;"><button class="btn btn-lg btn-primary" onclick="goTo('confirm')">${icon("chevronRight",18)} Continue</button></div>
+  </div>`;
+}
+
+function screenConfirm(){
+  return `
+  <div class="fade" style="padding:20px;padding-top:34px;">
+    <h1 style="font-size:21px;font-weight:800;text-align:center;margin-bottom:26px;line-height:1.4;">Does this situation describe what you're experiencing?</h1>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:340px;margin:0 auto;">
+      <button class="btn btn-lg btn-primary" onclick="onConfirmChoice('yes')">${icon("heart",18)} Yes, I need help</button>
+      <button class="btn btn-lg btn-dark" onclick="onConfirmChoice('unsure')">${icon("eyeOff",18)} I'm not sure</button>
+      <button class="btn btn-lg btn-outline" onclick="onConfirmChoice('no')">${icon("x",18)} No</button>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-top:20px;">You're always in control of the next step. Nothing is reported automatically.</p>
+  </div>`;
+}
+function onConfirmChoice(c){
+  state.confirmChoice=c;
+  if(c==="yes") goTo("evidence");
+  else if(c==="unsure") goTo("resources");
+  else { state.navStack=[]; state.screen="home"; render(); flashToast("Okay — no further steps needed right now."); }
+}
+
+function screenEvidence(){
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("lock",21)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Preserve information</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:18px;">Keeping accurate information can help you remember what happened and may be useful if you later decide to seek help.</p>
+    <div class="section-label">What would you like to preserve?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+      ${EVIDENCE_TYPES.map(et=>`<button class="chip ${state.evidenceSelected.includes(et)?'active':''}" onclick="toggleEvidenceType('${esc(et)}')">${esc(et)}</button>`).join("")}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${state.evidenceSelected.includes("Screenshot / photo or video") ? `<button class="btn btn-dark" onclick="goTo('imageHandling')">${icon("image",18)} Continue with privacy-safe photo/video handling</button>` : ""}
+      <button class="btn btn-primary" onclick="preserveSelected()" ${state.evidenceSelected.filter(s=>s!=="Screenshot / photo or video").length===0?"disabled":""}>${icon("fingerprint",18)} Preserve selected information</button>
+      ${state.evidenceItems.length>0?`<button class="btn btn-ghost" onclick="goTo('vault')">${icon("lock",18)} View evidence vault (${state.evidenceItems.length})</button>`:""}
+    </div>
+    <div style="margin-top:20px;">${disclaimer("For this student prototype, no real intimate images or videos should be used — only synthetic or demo evidence.")}</div>
+  </div>`;
+}
+function toggleEvidenceType(et){
+  const i=state.evidenceSelected.indexOf(et);
+  if(i>=0) state.evidenceSelected.splice(i,1); else state.evidenceSelected.push(et);
+  render();
+}
+async function preserveSelected(){
+  const rest = state.evidenceSelected.filter(s=>s!=="Screenshot / photo or video");
+  for(const type of rest){
+    const hash = await sha256Hex(type+Date.now()+Math.random());
+    state.evidenceItems.push({id:shortId(),type,timestamp:nowStamp(),hash:hash.slice(0,32)});
+  }
+  if(rest.length){ addTimelineEvent("Evidence preserved"); }
+  state.evidenceSelected=[];
+  render();
+  if(rest.length) flashToast("Saved to your temporary vault");
+}
+
+function screenImageHandling(){
+  const steps=["Sensitive file selected","Local processing","SHA-256 digital fingerprint","Original file remains on device"];
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("fingerprint",21)}</span>
+      <h1 style="font-size:20px;font-weight:800;">Privacy-first file handling</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin-bottom:18px;">A hash is a digital fingerprint. It is not the original image or video. Your file is processed in your browser only and is never uploaded anywhere.</p>
+    <div class="card" style="margin-bottom:18px;">
+      ${steps.map((label,i)=>`
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:${i<3?'14px':'0'};">
+          <span class="step-dot" style="background:${state.imgStep>i?'var(--green-bright)':state.imgStep===i?'var(--black)':'var(--paper)'};color:${state.imgStep>i?'var(--black)':state.imgStep===i?'var(--white)':'var(--muted)'};">${state.imgStep>i?icon("check",15):i+1}</span>
+          <span style="font-size:13.5px;color:${state.imgStep>=i?'var(--black)':'var(--muted)'};">${label}</span>
+        </div>`).join("")}
+    </div>
+    ${state.imgStep===0?`
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <input id="file-input" type="file" accept="image/*,video/*" style="display:none;" onchange="handleFileSelect(this.files[0])" />
+        <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">${icon("upload",18)} Select a file (stays on your device)</button>
+        <button class="btn btn-ghost" onclick="handleDemoFile()">${icon("sparkles",18)} Use synthetic demo file instead</button>
+      </div>`:""}
+    ${state.imgStep>=1 && state.imgStep<3 ? `<p style="text-align:center;font-size:13px;color:var(--muted);">${esc(state.imgFileName)} — processing…</p>`:""}
+    ${state.imgStep===3?`
+      <div class="fade">
+        <div class="card card-tinted" style="margin-bottom:16px;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><span style="color:var(--green-dark);">${icon("check",16)}</span><span style="font-weight:800;font-size:13.5px;">Fingerprint generated</span></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><span style="color:var(--green-dark);">${icon("check",16)}</span><span style="font-size:13.5px;color:var(--muted);">Timestamp recorded — ${nowStamp()}</span></div>
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;"><span style="color:var(--green-dark);">${icon("check",16)}</span><span style="font-size:13.5px;color:var(--muted);">Original content not uploaded</span></div>
+          <div style="background:var(--black);border-radius:10px;padding:12px;word-break:break-all;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green-bright);">${state.imgHash}</span>
+          </div>
+        </div>
+        ${disclaimer("Hashing alone does not prevent distribution or guarantee removal. It helps participating platforms recognize matching content — see StopNCII.org and Take It Down in Resources.")}
+        <div style="margin-top:16px;"><button class="btn btn-primary" onclick="saveFingerprint()">${icon("lock",18)} Save fingerprint to vault</button></div>
+      </div>`:""}
+  </div>`;
+}
+async function handleFileSelect(file){
+  if(!file) return;
+  state.imgFileName=file.name; state.imgStep=1; render();
+  await new Promise(r=>setTimeout(r,500));
+  state.imgStep=2; render();
+  const buf = await file.arrayBuffer();
+  const h = await sha256Hex(new Uint8Array(buf));
+  await new Promise(r=>setTimeout(r,400));
+  state.imgHash=h; state.imgStep=3; render();
+}
+async function handleDemoFile(){
+  state.imgFileName="demo-photo.jpg (synthetic)"; state.imgStep=1; render();
+  await new Promise(r=>setTimeout(r,500));
+  state.imgStep=2; render();
+  const h = await sha256Hex("demo-file-"+Date.now());
+  await new Promise(r=>setTimeout(r,500));
+  state.imgHash=h; state.imgStep=3; render();
+}
+function saveFingerprint(){
+  state.evidenceItems.push({id:shortId(),type:`Screenshot / file (${state.imgFileName})`,timestamp:nowStamp(),hash:state.imgHash.slice(0,32)});
+  addTimelineEvent("File fingerprinted locally");
+  const fname=state.imgFileName;
+  state.imgStep=0; state.imgFileName=""; state.imgHash="";
+  goTo("vault");
+  flashToast("Fingerprint recorded — original file never left your device");
+}
+
+function screenVault(){
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("lock",21)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Private evidence vault</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px;">Held only in this temporary session. Nothing here becomes a permanent cloud archive.</p>
+    ${state.evidenceItems.length===0 ? `<div class="card" style="text-align:center;padding:30px 18px;"><p style="color:var(--muted);font-size:13.5px;">Nothing preserved yet in this session.</p></div>` : `
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+        ${state.evidenceItems.map(it=>`
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+              <div style="flex:1;min-width:0;">
+                <div style="font-weight:700;font-size:14px;margin-bottom:3px;">${esc(it.type)}</div>
+                <div style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-bottom:4px;">${icon("clock",11)} ${it.timestamp}</div>
+                <div style="font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;">${icon("fingerprint",11)} ${it.hash.slice(0,20)}…</div>
+                <div style="margin-top:6px;font-size:11px;color:var(--green-dark);font-weight:700;">Integrity recorded</div>
+              </div>
+              <button aria-label="Delete" onclick="deleteEvidence('${it.id}')" style="background:none;border:none;color:var(--black);cursor:pointer;padding:4px;">${icon("trash",17)}</button>
+            </div>
+          </div>`).join("")}
+      </div>`}
+    ${state.evidenceItems.length>0?`<button class="btn btn-dark" onclick="deleteAllEvidence()" style="margin-bottom:12px;">${icon("trash",18)} Delete all temporary evidence</button>`:""}
+    <button class="btn btn-outline" onclick="goTo('timeline')">${icon("clock",18)} View incident timeline</button>
+  </div>`;
+}
+function deleteEvidence(id){ state.evidenceItems = state.evidenceItems.filter(i=>i.id!==id); render(); }
+function deleteAllEvidence(){ state.evidenceItems=[]; render(); flashToast("Temporary evidence cleared"); }
+
+function screenTimeline(){
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("clock",21)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Incident timeline</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:20px;">A private record of what happened and when — no names or identifying information required.</p>
+    ${state.timelineEvents.length===0 ? `<div class="card" style="text-align:center;padding:30px 18px;margin-bottom:18px;"><p style="color:var(--muted);font-size:13.5px;">No events recorded yet this session.</p></div>` : `
+      <div style="margin-bottom:18px;">
+        ${state.timelineEvents.map((ev,i)=>`
+          <div style="display:flex;gap:14px;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div class="timeline-dot"></div>
+              ${i<state.timelineEvents.length-1?'<div class="timeline-line"></div>':''}
+            </div>
+            <div style="padding-bottom:22px;">
+              <div style="font-size:11.5px;color:var(--muted);margin-bottom:2px;">${ev.time}</div>
+              <div style="font-size:14px;">${esc(ev.label)}</div>
+            </div>
+          </div>`).join("")}
+      </div>`}
+    <div id="add-event-area">
+      <button class="btn btn-outline" onclick="showAddEvent()" style="margin-bottom:12px;">${icon("plus",18)} Add event</button>
+    </div>
+    <button class="btn btn-primary" onclick="goTo('report')">${icon("fileText",18)} Prepare my report</button>
+  </div>`;
+}
+function showAddEvent(){
+  const area=document.getElementById("add-event-area");
+  area.innerHTML = `
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+      <input id="event-label-input" type="text" placeholder="Describe what happened (no names needed)" />
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-sm btn-primary" onclick="confirmAddEvent()">Add</button>
+        <button class="btn btn-sm btn-ghost" onclick="render()">Cancel</button>
+      </div>
+    </div>`;
+  document.getElementById("event-label-input").focus();
+}
+function confirmAddEvent(){
+  const val = document.getElementById("event-label-input").value.trim();
+  if(val){ addTimelineEvent(val); render(); }
+}
+
+function screenReport(){
+  const a=state.analysis;
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("fileText",21)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Prepare my report</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px;">Generated locally in this session. Nothing is sent anywhere automatically.</p>
+    <div class="card" style="margin-bottom:18px;">
+      <div class="row"><div class="rl">Incident type</div><div class="rv">${a?esc(a.category):"Not yet analyzed"}</div></div>
+      <div class="row"><div class="rl">Date / time</div><div class="rv">${nowStamp()}</div></div>
+      <div class="row"><div class="rl">Threat indicators</div><div class="rv">${a?esc(a.indicators.join(", ")):"—"}</div></div>
+      <div class="row"><div class="rl">Evidence</div><div class="rv">${state.evidenceItems.length} temporary item(s)</div></div>
+      <div class="row"><div class="rl">Timeline</div><div class="rv">${state.timelineEvents.length} event(s) attached</div></div>
+      <div class="row"><div class="rl">Evidence fingerprints</div><div class="rv">${state.evidenceItems.length?"Available":"None recorded"}</div></div>
+    </div>
+    ${!state.reportGenerated ? `<button class="btn btn-lg btn-primary" onclick="generateReport()">${icon("fileText",18)} Generate report</button>` : `
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn btn-lg btn-primary" onclick="downloadReport()">${icon("download",18)} Download report</button>
+        <button class="btn btn-ghost" onclick="deleteReport()">${icon("trash",18)} Delete report</button>
+      </div>`}
+    <div style="margin-top:20px;"><button class="btn btn-dark" onclick="goTo('resources')">${icon("globe",18)} Open help &amp; resources</button></div>
+  </div>`;
+}
+function generateReport(){ state.reportGenerated=true; addTimelineEvent("Incident summary prepared"); render(); }
+function deleteReport(){ state.reportGenerated=false; render(); }
+function downloadReport(){
+  const a=state.analysis;
+  const lines=[
+    "DIGITALHAVEN — TEMPORARY INCIDENT REPORT","(Prototype output — not an official filing)","",
+    `Generated: ${nowStamp()}`,"",
+    "Incident type: "+(a?a.category:"Not yet analyzed"),
+    "Risk level: "+(a?a.risk:"N/A"),"",
+    "Threat indicators:",...(a?a.indicators.map(i=>"  - "+i):["  (none recorded)"]),"",
+    `Evidence: ${state.evidenceItems.length} temporary item(s)`,
+    ...state.evidenceItems.map(e=>`  - ${e.type} | ${e.timestamp} | fingerprint ${e.hash.slice(0,16)}…`),"",
+    "Timeline:",...state.timelineEvents.map(e=>`  - ${e.time} — ${e.label}`),"",
+    "This is an automated, informational summary generated locally in your browser session.",
+    "It is not a legal determination and was not sent anywhere automatically.",
+  ];
+  const blob = new Blob([lines.join("\n")],{type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const el = document.createElement("a");
+  el.href=url; el.download="digitalhaven-temporary-report.txt";
+  document.body.appendChild(el); el.click(); document.body.removeChild(el);
+  URL.revokeObjectURL(url);
+}
+
+const CATEGORY_ICON = {emergency:"phone",cybercrime:"shieldAlert",women:"users",children:"baby",legal:"scale",images:"image",financial:"fileText",mental:"brain",general:"globe"};
+function screenResources(){
+  const list = state.resourceFilter==="all" ? RESOURCES : RESOURCES.filter(r=>r.tags.includes(state.resourceFilter));
+  return `
+  <div class="fade" style="padding:20px;padding-top:6px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="color:var(--green-dark);">${icon("globe",21)}</span>
+      <h1 style="font-size:21px;font-weight:800;">Official help &amp; resources</h1>
+    </div>
+    <p style="color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px;">What kind of help are you looking for?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+      ${FILTERS.map(f=>`<button class="chip ${state.resourceFilter===f.id?'active':''}" onclick="setResourceFilter('${f.id}')">${f.label}</button>`).join("")}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      ${list.map(r=>`
+        <div class="card">
+          <div style="display:flex;gap:12px;margin-bottom:10px;">
+            <span style="width:36px;height:36px;border-radius:10px;background:var(--green-pale);color:var(--green-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0;">${icon(CATEGORY_ICON[r.tags[0]]||"globe",17)}</span>
+            <div style="flex:1;">
+              <div style="font-weight:800;font-size:14px;">${esc(r.name)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(r.org)}</div>
+            </div>
+            <span class="badge-official">${icon("check",11)} Official</span>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);line-height:1.55;margin-bottom:12px;">${esc(r.desc)}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${r.phone?`<a href="tel:${r.phone}" style="text-decoration:none;flex:1;min-width:120px;"><button class="btn btn-sm btn-primary" style="width:100%;">${icon("phone",15)} ${r.phoneLabel?r.phoneLabel:"Call "+r.phone}</button></a>`:""}
+            ${r.url?`<a href="${r.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;flex:1;min-width:120px;"><button class="btn btn-sm btn-dark" style="width:100%;">${icon("extLink",15)} Open site</button></a>`:""}
+          </div>
+        </div>`).join("")}
+    </div>
+    <div style="margin-top:20px;">${disclaimer("DigitalHaven provides links to external organizations. Their policies and services may change. Verify current details on the official website.")}</div>
+  </div>`;
+}
+function setResourceFilter(id){ state.resourceFilter=id; render(); }
+
+function screenQuickExitNeutral(){
+  return `
+  <div class="fade" style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px;">
+    <div style="display:flex;justify-content:center;margin-bottom:18px;">
+      <img src="${LOGO_SRC}" alt="DigitalHaven logo" style="width:80px;height:auto;" />
+    </div>
+    <h1 style="text-align:center;font-size:24px;font-weight:800;margin-bottom:8px;">DigitalHaven</h1>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:30px;">Explore general digital safety information.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto;width:100%;">
+      <button class="btn btn-lg btn-primary" onclick="startAgain()">${icon("refresh",18)} Start again</button>
+      <button class="btn btn-lg btn-ghost" onclick="state.screen='landing'; render();">${icon("x",18)} Close</button>
+    </div>
+    <div style="margin-top:30px;">${disclaimer("Quick exit leaves DigitalHaven and clears this session. It cannot control browser history, screenshots, notifications, or other device records.")}</div>
+  </div>`;
+}
+function startAgain(){ resetAllState(); state.screen="home"; render(); }
+
+/* ---------- main render ---------- */
+function screenHtml(){
+  switch(state.screen){
+    case "landing": return screenLanding();
+    case "home": return screenHome();
+    case "emergency": return screenEmergency();
+    case "analyzer": return screenAnalyzer();
+    case "analysis": return screenAnalysis();
+    case "confirm": return screenConfirm();
+    case "evidence": return screenEvidence();
+    case "imageHandling": return screenImageHandling();
+    case "vault": return screenVault();
+    case "timeline": return screenTimeline();
+    case "report": return screenReport();
+    case "resources": return screenResources();
+    case "quickExitNeutral": return screenQuickExitNeutral();
+    default: return screenHome();
+  }
+}
+function render(){
+  const app=document.getElementById("app");
+  const sensitive = SENSITIVE.has(state.screen);
+  app.style.paddingBottom = sensitive ? "92px" : "0";
+  app.innerHTML = `
+    ${topBarHtml()}
+    ${screenHtml()}
+    ${quickExitDockHtml()}
+    <div id="toast-holder">${toastHtml()}</div>
+    ${endModalHtml()}
+  `;
+}
+render();
+</script>
+</body>
+</html>
